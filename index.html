@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <style>
+    body {
+  font-family: Arial;
+  background: #bcd799;
+  padding: 20px;
+}
+textarea {
+  width: 50%;
+  height: 300px;
+  margin-left: 400px;
+  border-radius: 10px;
+  border: solid;
+}
+
+.a1 {
+  padding: 8px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #f4f4f4;
+  margin-left: 720px;
+}
+
+.note {
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 7px;
+  margin-left: 400px;
+  background: white;
+  width: 720px;
+}
+
+button {
+  font-weight: bold;
+  cursor: pointer;
+  background-color: white;
+  padding: 8px 15px;
+  border-radius: 7px;
+}
+
+button:hover {
+  background-color: rgb(9, 9, 9);
+  color: #f4f4f4;
+}
+
+/* ✅ MOBILE RESPONSIVE FIX */
+@media (max-width: 480px) {
+
+  textarea {
+    width: 100%;
+    height: 150px;
+    margin-left: 0;
+    font-size: 14px;
+  }
+
+  .a1 {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .note {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <h2 align="center" style="font-weight: bold;">📝 Notes App</h2>
+
+  <textarea id="noteText" placeholder="Write your note..."></textarea><br>
+  <button onclick="addNote()" class="a1">Save Note</button>
+
+  <div id="notes"></div>
+
+  <script>
+    let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+    function showNotes() {
+      let notesDiv = document.getElementById("notes");
+      notesDiv.innerHTML = "";
+
+      notes.forEach((note, index) => {
+        notesDiv.innerHTML += `
+          <div class="note">
+            ${note}
+            <br><br>
+            <button onclick="deleteNote(${index})">Delete</button>
+          </div>
+        `;
+      });
+    }
+
+    function addNote() {
+      let noteText = document.getElementById("noteText").value;
+
+      if (noteText === "") {
+        alert("Please write something!");
+        return;
+      }
+
+      notes.push(noteText);
+      localStorage.setItem("notes", JSON.stringify(notes));
+      document.getElementById("noteText").value = "";
+      showNotes();
+    }
+
+    function deleteNote(index) {
+      notes.splice(index, 1);
+      localStorage.setItem("notes", JSON.stringify(notes));
+      showNotes();
+    }
+
+    showNotes();
+  </script>
+
+</body>
+</html>
